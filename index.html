@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>OUTLANDERS LAB | 몬스터 헌터 아웃랜더스 공략</title>
+<style>
+:root{--bg:#0d141b;--panel:#151f29;--panel2:#1b2935;--line:#2b3b49;--text:#edf3f7;--muted:#9aabb8;--accent:#d7a84b;--accent2:#f0cc7c;--danger:#e36b65}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#243746 0,#0d141b 58%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{border-bottom:1px solid var(--line);background:#0d141beF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.top{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;letter-spacing:1.8px;font-size:19px}.logo span{color:var(--accent)}.sublogo{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:2px}
+button,input,textarea,select{font:inherit}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:10px 14px;cursor:pointer}.btn:hover{border-color:var(--accent);color:var(--accent2)}.btn.primary{background:var(--accent);color:#171b1e;border-color:var(--accent);font-weight:800}.btn.danger{color:#ffaaa4}
+.hero{padding:42px 0 28px}.eyebrow{color:var(--accent2);font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.13;margin:10px 0}.hero p{color:var(--muted);margin:0;line-height:1.7}.stats{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap}.stat b{font-size:20px;color:var(--accent2)}.stat small{display:block;color:var(--muted);font-size:11px}
+.toolbar{display:flex;gap:10px;margin:18px 0 14px}.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:10px;outline:none}.search:focus,textarea:focus,input:focus,select:focus{border-color:var(--accent)}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 13px}.tab{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer}.tab.active{background:#49391f;border-color:#896c35;color:#ffe0a0}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:14px 0}.sectionhead h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding-bottom:55px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:13px;padding:17px;min-height:150px;cursor:pointer;transition:.15s}.card:hover{transform:translateY(-2px);border-color:#8a6b37}.tag{display:inline-block;color:var(--accent2);font-size:11px;border:1px solid #65512e;background:#342b1c;padding:4px 8px;border-radius:20px}.card h3{font-size:17px;margin:12px 0 7px}.card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.meta{font-size:11px;color:#778a98;margin-top:14px}
+.empty{grid-column:1/-1;text-align:center;padding:48px 15px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0 35px;color:#728391;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;padding:18px;overflow:auto}.modal.show{display:flex;align-items:flex-start;justify-content:center}.dialog{background:#121d26;border:1px solid var(--line);border-radius:15px;width:min(700px,100%);margin:auto;padding:22px}.dialog h2{margin:0 0 17px;font-size:21px}.field{margin:13px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;background:#0c151d;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px}.field textarea{min-height:210px;resize:vertical;line-height:1.6}.actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px}.detailbody{white-space:pre-wrap;line-height:1.8;color:#d7e0e6;overflow-wrap:anywhere}.detailmeta{color:var(--muted);font-size:12px;margin:8px 0 20px}.notice{background:#332a1b;border:1px solid #68512c;color:#f2d59b;border-radius:9px;padding:11px 13px;font-size:12px;line-height:1.6;margin:16px 0}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:30px}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.top{height:60px}.logo{font-size:16px}.hero h1{font-size:32px}.toolbar{flex-wrap:wrap}.toolbar .btn{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div><div class="logo">OUTLANDERS <span>LAB</span></div><div class="sublogo">MONSTER HUNTER OUTLANDERS GUIDE</div></div><button class="btn primary" id="addTop">＋ 공략 작성</button></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">FIELD NOTES / HUNTER DATABASE</div><h1>아웃랜더스 공략,<br><span style="color:var(--accent2)">한곳에서 함께</span></h1><p>몬스터부터 장비와 아이템까지. 함께 기록하고 업데이트하는 공략 도감입니다.</p><div class="stats"><div class="stat"><b id="count">0</b><small>등록된 공략</small></div><div class="stat"><b>5</b><small>공략 카테고리</small></div><div class="stat"><b>OPEN</b><small>COMMUNITY GUIDE</small></div></div></section>
+<div class="toolbar"><input class="search" id="search" placeholder="공략 제목이나 내용 검색..."><button class="btn" id="refresh">새로고침</button></div>
+<nav class="tabs" id="tabs"></nav>
+<div class="sectionhead"><h2 id="listTitle">전체 공략</h2><span class="muted" id="resultCount"></span></div>
+<section class="cards" id="cards"></section>
+</main>
+<footer><div class="wrap">OUTLANDERS LAB · 팬 커뮤니티 공략집<br>게임 정보 및 명칭은 업데이트에 따라 달라질 수 있습니다.</div></footer>
+
+<div class="modal" id="editModal"><div class="dialog"><h2 id="formTitle">공략 작성</h2>
+<div class="field"><label>카테고리</label><select id="category"><option>몬스터</option><option>무기</option><option>방어구</option><option>캐릭터</option><option>아이템</option><option>기타 공략</option></select></div>
+<div class="field"><label>제목</label><input id="title" maxlength="100" placeholder="예: 몬스터 이름 / 무기 이름"></div>
+<div class="field"><label>간단한 설명</label><input id="summary" maxlength="180" placeholder="목록에 표시될 한 줄 설명"></div>
+<div class="field"><label>공략 내용</label><textarea id="body" placeholder="공략 내용을 자유롭게 작성하세요.&#10;&#10;예) 특징&#10;공략 방법&#10;추천 장비&#10;주의 사항"></textarea></div>
+<div class="notice">공개 편집 방식입니다. 링크를 아는 사람이 공략을 작성하거나 수정할 수 있으므로 개인정보나 민감한 정보는 입력하지 마세요.</div>
+<div class="actions"><button class="btn" id="cancelEdit">취소</button><button class="btn primary" id="save">저장하기</button></div></div></div>
+<div class="modal" id="viewModal"><div class="dialog"><div style="display:flex;justify-content:space-between;gap:12px"><span class="tag" id="viewCategory"></span><button class="btn" id="closeView">닫기 ✕</button></div><h2 id="viewTitle" style="margin-top:16px"></h2><div class="detailmeta" id="viewMeta"></div><div class="detailbody" id="viewBody"></div><div class="actions"><button class="btn danger" id="deleteEntry">삭제</button><button class="btn primary" id="editEntry">수정하기</button></div></div></div>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbwrblZO_nh2PMx6uPJxA61a9q-Jajpru-ITbny5_rqF0TWdtVE7In65xnHHNWsYK23ssA/exec";
+const categories = ["전체","몬스터","무기","방어구","캐릭터","아이템","기타 공략"];
+let entries = [], selected = "전체", editingId = null, viewingId = null;
+const $ = id => document.getElementById(id);
+const localKey = "outlanders_lab_cache_v1";
+function safeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function id(){return "g"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function localLoad(){try{return JSON.parse(localStorage.getItem(localKey)||"[]")}catch{return []}}
+function localSave(){localStorage.setItem(localKey,JSON.stringify(entries))}
+function renderTabs(){ $("tabs").innerHTML=categories.map(c=>`<button class="tab ${selected===c?"active":""}" data-cat="${safeText(c)}">${safeText(c)}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;render()})}
+function render(){
+ renderTabs();const q=$("search").value.trim().toLowerCase();
+ const list=entries.filter(e=>(selected==="전체"||e.category===selected)&&(!q||[e.title,e.summary,e.body,e.category].join(" ").toLowerCase().includes(q)));
+ $("count").textContent=entries.length;$("resultCount").textContent=`${list.length}개`;
+ $("listTitle").textContent=selected==="전체"?"전체 공략":selected+" 공략";
+ $("cards").innerHTML=list.length?list.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).map(e=>`<article class="card" data-id="${safeText(e.id)}"><span class="tag">${safeText(e.category)}</span><h3>${safeText(e.title)}</h3><p>${safeText(e.summary||e.body||"내용이 등록되지 않았습니다.")}</p><div class="meta">수정 ${new Date(e.updatedAt||Date.now()).toLocaleDateString("ko-KR")}</div></article>`).join(""):`<div class="empty">아직 등록된 공략이 없습니다.<br>첫 번째 공략을 작성해 보세요.</div>`;
+ document.querySelectorAll(".card[data-id]").forEach(c=>c.onclick=()=>openView(c.dataset.id));
+}
+function openEdit(entry=null){editingId=entry?.id||null;$("formTitle").textContent=entry?"공략 수정":"공략 작성";$("category").value=entry?.category|| (selected==="전체"?"몬스터":selected);$("title").value=entry?.title||"";$("summary").value=entry?.summary||"";$("body").value=entry?.body||"";$("editModal").classList.add("show")}
+function closeEdit(){$("editModal").classList.remove("show")}
+function openView(entryId){const e=entries.find(x=>x.id===entryId);if(!e)return;viewingId=entryId;$("viewCategory").textContent=e.category;$("viewTitle").textContent=e.title;$("viewMeta").textContent="마지막 수정: "+new Date(e.updatedAt||Date.now()).toLocaleString("ko-KR");$("viewBody").textContent=e.body||e.summary||"내용이 없습니다.";$("viewModal").classList.add("show")}
+function closeView(){$("viewModal").classList.remove("show")}
+async function saveEntry(){
+ const title=$("title").value.trim(), body=$("body").value.trim();if(!title){alert("제목을 입력해 주세요.");return}
+ const old=entries.find(e=>e.id===editingId);const item={id:editingId||id(),category:$("category").value,title,summary:$("summary").value.trim(),body,createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};
+ entries=editingId?entries.map(e=>e.id===editingId?item:e):[item,...entries];localSave();render();closeEdit();
+ if(API_URL.startsWith("https://script.google.com/")){try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:new URLSearchParams({payload:JSON.stringify({action:editingId?"update":"create",entry:item})})});alert("저장 요청을 보냈습니다. 잠시 후 새로고침해 확인해 주세요.")}catch(err){alert("온라인 저장에 실패했습니다. 이 기기에는 임시 저장되어 있습니다.")}}
+ else alert("현재는 이 브라우저에 임시 저장됐습니다. 여러 사람과 공유하려면 Google Apps Script 연결 설정을 완료해야 합니다.");
+}
+async function deleteEntry(){if(!confirm("이 공략을 삭제할까요?"))return;const gone=viewingId;entries=entries.filter(e=>e.id!==gone);localSave();render();closeView();if(API_URL.startsWith("https://script.google.com/")){try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:new URLSearchParams({payload:JSON.stringify({action:"delete",id:gone})})})}catch{}}}
+async function loadOnline(){
+ if(!API_URL.startsWith("https://script.google.com/")){entries=localLoad();render();return}
+ try{const url=API_URL+(API_URL.includes("?")?"&":"?")+"action=list&callback=outlandersCallback&t="+Date.now();await new Promise((resolve,reject)=>{const s=document.createElement("script");const timer=setTimeout(()=>{s.remove();reject(new Error("timeout"))},10000);window.outlandersCallback=data=>{clearTimeout(timer);s.remove();if(data&&Array.isArray(data.entries)){entries=data.entries;localSave();render();resolve()}else reject(new Error("bad response"))};s.src=url;s.onerror=()=>{clearTimeout(timer);s.remove();reject(new Error("network"))};document.body.appendChild(s)})}
+ catch(err){entries=localLoad();render();console.warn(err);alert("온라인 데이터를 불러오지 못해 이 기기의 임시 저장 내용을 표시합니다.")}
+}
+$("addTop").onclick=()=>openEdit();$("cancelEdit").onclick=closeEdit;$("save").onclick=saveEntry;$("closeView").onclick=closeView;$("editEntry").onclick=()=>{const e=entries.find(x=>x.id===viewingId);closeView();openEdit(e)};$("deleteEntry").onclick=deleteEntry;$("search").oninput=render;$("refresh").onclick=loadOnline;
+loadOnline();
+</script>
+</body></html>
